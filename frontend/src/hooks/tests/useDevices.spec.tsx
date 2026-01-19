@@ -32,8 +32,8 @@ describe('useDevices', () => {
     });
 
     vi.spyOn(mediaDevicesMock, 'enumerateDevices').mockResolvedValue([]);
-    vi.spyOn(mediaDevicesMock, 'addEventListener').mockImplementation(() => { });
-    vi.spyOn(mediaDevicesMock, 'removeEventListener').mockImplementation(() => { });
+    vi.spyOn(mediaDevicesMock, 'addEventListener').mockImplementation(() => {});
+    vi.spyOn(mediaDevicesMock, 'removeEventListener').mockImplementation(() => {});
   });
 
   it('error if enumerateDevices is not supported', () => {
