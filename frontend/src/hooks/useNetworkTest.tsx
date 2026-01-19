@@ -120,7 +120,7 @@ const useNetworkTest = (): NetworkTestHookType => {
       try {
         networkTestRef.current.stop();
       } catch (error) {
-        console.warn('Error stopping network test:', error);
+        console.error('Error stopping network test:', error);
       }
     }
     setState((prev) => ({

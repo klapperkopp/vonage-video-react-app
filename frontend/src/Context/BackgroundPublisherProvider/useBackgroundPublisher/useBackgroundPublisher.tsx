@@ -220,7 +220,7 @@ const useBackgroundPublisher = (
       backgroundPublisherRef.current.destroy();
       backgroundPublisherRef.current = null;
     } else {
-      console.warn('pub not destroyed');
+      console.error('pub not destroyed');
     }
   }, []);
 

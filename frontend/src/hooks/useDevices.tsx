@@ -35,7 +35,7 @@ const useDevices = () => {
    */
   const getAllMediaDevices = useCallback(() => {
     if (!mediaDevices.enumerateDevices) {
-      console.warn('enumerateDevices() not supported.');
+      console.error('enumerateDevices() not supported.');
       return;
     }
 

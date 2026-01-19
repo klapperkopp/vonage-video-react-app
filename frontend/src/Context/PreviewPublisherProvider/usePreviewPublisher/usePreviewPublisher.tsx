@@ -270,7 +270,7 @@ const usePreviewPublisher = (
       publisherRef.current.destroy();
       publisherRef.current = null;
     } else {
-      console.warn('pub not destroyed');
+      console.error('pub not destroyed');
     }
   }, []);
 

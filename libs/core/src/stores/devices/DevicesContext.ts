@@ -34,7 +34,7 @@ const devices$ = createGlobalState(initialValue, {
     onInit: ({ actions }) => {
       const { mediaDevices } = globalThis.navigator;
       if (!mediaDevices || !mediaDevices.addEventListener) {
-        console.warn('enumerateDevices() not supported.');
+        console.error('enumerateDevices() not supported.');
         return;
       }
 
