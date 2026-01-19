@@ -32,12 +32,12 @@ describe('useDevices', () => {
     });
 
     vi.spyOn(mediaDevicesMock, 'enumerateDevices').mockResolvedValue([]);
-    vi.spyOn(mediaDevicesMock, 'addEventListener').mockImplementation(() => {});
-    vi.spyOn(mediaDevicesMock, 'removeEventListener').mockImplementation(() => {});
+    vi.spyOn(mediaDevicesMock, 'addEventListener').mockImplementation(() => { });
+    vi.spyOn(mediaDevicesMock, 'removeEventListener').mockImplementation(() => { });
   });
 
-  it('warns if enumerateDevices is not supported', () => {
-    const consoleWarnSpy = vi.spyOn(console, 'warn');
+  it('error if enumerateDevices is not supported', () => {
+    const consoleErrorSpy = vi.spyOn(console, 'error');
 
     Object.defineProperty(global.navigator.mediaDevices, 'enumerateDevices', {
       writable: true,
@@ -46,7 +46,7 @@ describe('useDevices', () => {
 
     renderHook(() => useDevices());
 
-    expect(consoleWarnSpy).toBeCalledWith('enumerateDevices() not supported.');
+    expect(consoleErrorSpy).toBeCalledWith('enumerateDevices() not supported.');
   });
 
   it('returns an empty object of media devices if none are connected', async () => {

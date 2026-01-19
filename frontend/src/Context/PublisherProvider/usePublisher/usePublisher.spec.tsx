@@ -51,7 +51,7 @@ describe('usePublisher', () => {
   const mockedSessionUnpublish = vi.fn();
 
   beforeEach(() => {
-    vi.spyOn(console, 'warn').mockImplementation(vi.fn());
+    vi.spyOn(console, 'error').mockImplementation(vi.fn());
 
     vi.mocked(useUserContext).mockImplementation(() => mockUserContextWithDefaultSettings);
 
@@ -90,7 +90,7 @@ describe('usePublisher', () => {
       });
 
       await waitFor(() => {
-        expect(console.warn).toHaveBeenCalled();
+        expect(console.error).toHaveBeenCalled();
       });
     });
   });
@@ -205,7 +205,7 @@ describe('usePublisher', () => {
       });
 
       await waitFor(() => {
-        expect(console.warn).toHaveBeenCalled();
+        expect(console.error).toHaveBeenCalled();
       });
     });
 
